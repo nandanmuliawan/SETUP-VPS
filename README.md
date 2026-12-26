@@ -2,7 +2,8 @@
 
 Dokumen ini menjelaskan persamaan dan perbedaan antara **`setup-vps.sh`** dan **`setup-docker.sh`**, panduan memilih script yang tepat, serta tutorial lengkap cara menjalankannya di VPS Ubuntu atau Debian (baik langsung dari **GitHub** maupun upload manual dari komputer).
 
-🔗 **Repositori GitHub:** [https://github.com/nandanmuliawan/SETUP-VPS](https://github.com/nandanmuliawan/SETUP-VPS)
+🔗 **Repositori GitHub:** [https://github.com/nandanmuliawan/SETUP-VPS](https://github.com/nandanmuliawan/SETUP-VPS)  
+👏 **Credit Pembuat Asli:** Diadaptasi dan diterjemahkan ke Bahasa Indonesia dari repositori asli [**Tony Teaches Tech (`tonyflo/ttt-vps-scripts`)**](https://github.com/tonyflo/ttt-vps-scripts).
 
 ---
 
@@ -231,3 +232,14 @@ Setelah berhasil login dengan **user baru**, Anda dapat mengecek apakah semuanya
    ```bash
    cat /var/log/vps-setup.log
    ```
+
+---
+
+## 5. Credit & Penghargaan
+
+Kedua script di dalam repositori ini (`setup-vps.sh` dan `setup-docker.sh`) aslinya dibuat oleh **Tony Teaches Tech**, kemudian komentar penjelasan serta pesan output-nya diterjemahkan ke dalam Bahasa Indonesia agar lebih mudah dipahami.
+
+* **Repositori GitHub Asli:** [tonyflo/ttt-vps-scripts](https://github.com/tonyflo/ttt-vps-scripts)
+* **Pembuat Asli (Original Author):** [Tony Teaches Tech (`@tonyflo`)](https://github.com/tonyflo)
+* **Panduan Resmi & Langkah Lanjutan (Swap, SSH Keys, dll):** [https://ttt.do/vps-setup](https://ttt.do/vps-setup)
+* **YouTube Channel:** [Tony Teaches Tech](https://www.youtube.com/@TonyTeachesTech)
