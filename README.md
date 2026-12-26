@@ -237,7 +237,7 @@ Setelah berhasil login dengan **user baru**, Anda dapat mengecek apakah semuanya
 
 ## 5. Credit & Penghargaan
 
-Kedua script di dalam repositori ini (`setup-vps.sh` dan `setup-docker.sh`) aslinya dibuat oleh **Tony Teaches Tech**, kemudian komentar penjelasan serta pesan output-nya diterjemahkan ke dalam Bahasa Indonesia agar lebih mudah dipahami.
+Kedua script di dalam repositori ini (`setup-vps.sh` dan `setup-docker.sh`) aslinya dibuat oleh **Tony Teaches Tech**, kemudian komentar penjelasan serta pesan output-nya diterjemahkan ke dalam Bahasa Indonesia.
 
 * **Repositori GitHub Asli:** [tonyflo/ttt-vps-scripts](https://github.com/tonyflo/ttt-vps-scripts)
 * **Pembuat Asli (Original Author):** [Tony Teaches Tech (`@tonyflo`)](https://github.com/tonyflo)
