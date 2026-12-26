@@ -1,6 +1,26 @@
 # Panduan Penggunaan Script Setup VPS (`setup-vps.sh` & `setup-docker.sh`)
 
-Dokumen ini menjelaskan persamaan dan perbedaan antara **`setup-vps.sh`** dan **`setup-docker.sh`**, panduan memilih script yang tepat, serta tutorial lengkap cara menjalankannya di VPS Ubuntu atau Debian dari komputer Windows.
+Dokumen ini menjelaskan persamaan dan perbedaan antara **`setup-vps.sh`** dan **`setup-docker.sh`**, panduan memilih script yang tepat, serta tutorial lengkap cara menjalankannya di VPS Ubuntu atau Debian (baik langsung dari **GitHub** maupun upload manual dari komputer).
+
+🔗 **Repositori GitHub:** [https://github.com/nandanmuliawan/SETUP-VPS](https://github.com/nandanmuliawan/SETUP-VPS)
+
+---
+
+## ⚡ Cara Cepat (Download & Jalankan Langsung dari GitHub)
+
+Login ke VPS baru Anda sebagai `root` (`ssh root@IP_VPS_ANDA`), lalu jalankan **salah satu** perintah di bawah ini:
+
+* **Opsi 1 — Setup Keamanan VPS + Docker (`setup-docker.sh`):**
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/nandanmuliawan/SETUP-VPS/main/setup-docker.sh -o setup-docker.sh && sed -i 's/\r$//' setup-docker.sh && sudo bash setup-docker.sh
+  ```
+
+* **Opsi 2 — Setup Keamanan VPS Saja Tanpa Docker (`setup-vps.sh`):**
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/nandanmuliawan/SETUP-VPS/main/setup-vps.sh -o setup-vps.sh && sed -i 's/\r$//' setup-vps.sh && sudo bash setup-vps.sh
+  ```
+
+*(Jika `curl` belum terpasang di VPS minimal Anda, ganti `curl -fsSL ... -o namafile.sh` dengan `wget -qO namafile.sh ...` seperti dijelaskan pada Bagian 3 di bawah).*
 
 ---
 
@@ -54,13 +74,46 @@ Sebelum memulai, pastikan Anda sudah memiliki:
 
 ---
 
-### Langkah 1: Upload / Masukkan Script ke VPS
+### Langkah 1: Masukkan / Download Script ke VPS
 
-Pilih **salah satu** dari dua cara berikut (sesuaikan nama file `setup-docker.sh` atau `setup-vps.sh` dengan pilihan Anda):
+Pilih **salah satu** dari tiga cara berikut (sesuaikan nama file `setup-docker.sh` atau `setup-vps.sh` dengan kebutuhan Anda):
 
-#### Cara A — Upload File dari Komputer Windows menggunakan PowerShell / CMD (Direkomendasikan)
+#### Cara A — Download Langsung dari GitHub di Terminal VPS (Paling Praktis & Direkomendasikan)
+1. Login ke VPS Anda melalui PowerShell / CMD / Terminal:
+   ```powershell
+   ssh root@IP_VPS_ANDA
+   ```
+2. Unduh file script langsung dari repositori GitHub menggunakan **`curl`** atau **`wget`**:
+
+   * **Menggunakan `curl`:**
+     ```bash
+     # Untuk Setup VPS + Docker:
+     curl -fsSLO https://raw.githubusercontent.com/nandanmuliawan/SETUP-VPS/main/setup-docker.sh
+
+     # ATAU untuk Setup VPS tanpa Docker:
+     curl -fsSLO https://raw.githubusercontent.com/nandanmuliawan/SETUP-VPS/main/setup-vps.sh
+     ```
+
+   * **Alternatif menggunakan `wget`** *(jika `curl` belum terpasang di VPS)*:
+     ```bash
+     # Untuk Setup VPS + Docker:
+     wget https://raw.githubusercontent.com/nandanmuliawan/SETUP-VPS/main/setup-docker.sh
+
+     # ATAU untuk Setup VPS tanpa Docker:
+     wget https://raw.githubusercontent.com/nandanmuliawan/SETUP-VPS/main/setup-vps.sh
+     ```
+
+   * **Alternatif mengunduh seluruh repositori dengan `git clone`** *(jika `git` sudah terpasang)*:
+     ```bash
+     git clone https://github.com/nandanmuliawan/SETUP-VPS.git
+     cd SETUP-VPS
+     ```
+
+   > **Catatan:** Pastikan repositori GitHub berstatus **Public** agar URL `raw.githubusercontent.com` dapat diakses langsung tanpa autentikasi token.
+
+#### Cara B — Upload File dari Komputer Windows menggunakan `scp`
 1. Buka **PowerShell** atau **Command Prompt** di komputer Windows Anda.
-2. Jalankan perintah `scp` berikut untuk mengirim file ke VPS (ganti `IP_VPS_ANDA` dengan IP server Anda):
+2. Jalankan perintah `scp` berikut untuk mengirim file lokal ke VPS (ganti `IP_VPS_ANDA` dengan IP server Anda):
 
    * **Jika memilih `setup-docker.sh`:**
      ```powershell
@@ -76,7 +129,7 @@ Pilih **salah satu** dari dua cara berikut (sesuaikan nama file `setup-docker.sh
    ssh root@IP_VPS_ANDA
    ```
 
-#### Cara B — Copy-Paste Langsung di Dalam Terminal VPS
+#### Cara C — Copy-Paste Langsung di Dalam Terminal VPS (`nano`)
 1. Login ke VPS Anda melalui PowerShell / CMD / PuTTY:
    ```powershell
    ssh root@IP_VPS_ANDA
